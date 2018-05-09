@@ -32,6 +32,11 @@ git config --global user.email seu-email@exemplo.com
 
     - `git push origin branch-novo`
 
+## Criando um commit
+- Modifique ou crie arquivos que deseja fazer a mudança
+- Adicione as mudanças com `git add nome-do-arquivo` ou `git add .` caso queira adicionar todas as mudanças ao seu commit
+- Crie seu commit `git commit -m "Mensagem descritiva do que mudei"`
+
 # Cenário A: Você fez algum trabalho no seu branch… Então, alguém commitou algo em `upstream/master` que vocÊ quer!
 
 - Tenha certeza que está no seu `branch`
