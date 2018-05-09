@@ -1,0 +1,92 @@
+## Terminologia
+
+- **upstream**: repositório do projeto principal (https://github.com/eventMacrosBR/up_1_ao_99_todas_classes-bro)
+- **origin**: seu fork do repositório (exemplo https://github.com/vitorsilverio/up_1_ao_99_todas_classes-bro)
+
+## Antes de começar
+
+- Faça um fork do projeto no seu Github
+- Clone seu fork no GitHub localmente
+```
+git clone https://github.com/seu-usuario/up_1_ao_99_todas_classes-bro.git
+```
+- Baixe os submodulos
+```
+git submodule update --init --recursive
+```
+- Defina seu upstream para o repositório principal
+```
+git remote add upstream https://github.com/eventMacrosBR/up_1_ao_99_todas_classes-bro.git
+```
+- Defina suas configurações de identificação Git
+```
+git config --global user.name "seu-usuario"
+git config --global user.email seu-email@exemplo.com
+```
+## Crie novos branch
+
+- Crie seu branch a partir do ultimo upstream/master (Obs: por favor use branchs-com-nomes-nesse-formato)
+
+    - `git fetch upstream && git checkout -b nome-novo-branch upstream/master`
+- `Push` seu branch novo para `origin` (necessário depois para um `pull request`)
+
+    - `git push origin branch-novo`
+
+# Cenário A: Você fez algum trabalho no seu branch… Então, alguém commitou algo em `upstream/master` que vocÊ quer!
+
+- Tenha certeza que está no seu `branch`
+
+- `git checkout branch-novo`
+Faça o rebase upstream/master nele. Com o rebase, mova todas suas alterações para o topo, e ponha todas as novas mudanças imediatamente depois de onde você criou o branch. O objetivo é que o branch agora apareça como se você tivesse criado ele neste momento a partir upstream/master, e então commitou todas as coisas novas.
+
+```
+git rebase upstream/master
+```
+
+## Cenario B: Você fez mais algum trabalho em seu branch… Então, alguém commitou algo ao upstream/master que vai causa um conflito com o que você está tentando fazer para subir no upstream/master!
+
+- Do seu branch, rebase upstream/master
+```
+git checkout branch-novo
+git rebase -i upstream/master
+```
+## Seu branch is perto de ficar pronto, agora você está pronto para o pull request!
+
+- Do seu branch, rebase upstream/master
+```
+git checkout new-branch-name
+git rebase -i upstream/master
+```
+- Atualize origin/branch-novo
+
+```
+git push origin branch-novo --force
+```
+
+- Crie um pull request no GitHub para merge origin/branch-novo em upstream/master
+
+## Receba o feedback do time
+
+- Corrija cada comentário com um commit quando necessário
+## Uma vez que seu pull request estiver pronto ele está pronto para o merge
+
+- De seu branch, rebase interativamente para squash todos os novos commits (que foram resultados do feedback) em commit que eles estavam corrigindo
+```
+git checkout branch-novo
+git rebase -i upstream/master
+```
+- Agora, você deve ver um arquivo contendo todos commits do seu branch.
+- Para todos os commits que foram correções de feedback, substitua pick por fixup. Reordene se preciso (atenção, você pode criar conflitos nesse estágio! Resolva-os cuidadosamente, então use `git rebase --continue`)
+- Você também pode mudar as mensagens de commit com reword.
+- Os seguintes passos são direcionados ao Git (Eles não especificos do projeto, então não deveria ter problemas se utilizar o Git regularmente.)
+- Rebase completo!
+- Update origin/branch-novo
+```
+git push origin branch-novo --force
+```
+## Merge seu branch no repositório
+
+- Sempre merge usando o botão >merge< no pull request do GitHub
+
+---
+Está foi uma tradução e adaptação do fluxo em https://citra-emu.org/wiki/typical-git-workflow/
