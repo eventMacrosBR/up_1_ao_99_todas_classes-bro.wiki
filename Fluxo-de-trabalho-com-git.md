@@ -27,7 +27,7 @@ git config --global user.email seu-email@exemplo.com
 
 - Crie seu branch a partir do ultimo upstream/master (Obs: por favor use branchs-com-nomes-nesse-formato)
 
-    - `git fetch upstream && git checkout -b nome-novo-branch upstream/master`
+    - `git fetch upstream && git checkout -b branch-novo upstream/master`
 - `Push` seu branch novo para `origin` (necessário depois para um `pull request`)
 
     - `git push origin branch-novo`
