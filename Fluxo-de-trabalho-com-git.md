@@ -59,7 +59,7 @@ git rebase -i upstream/master
 
 - Do seu branch, rebase upstream/master
 ```
-git checkout new-branch-name
+git checkout branch-novo
 git rebase -i upstream/master
 ```
 - Atualize origin/branch-novo
