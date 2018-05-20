@@ -90,8 +90,19 @@ git push origin branch-novo --force
 ## Receba o feedback dos donos do repositório
 
 - Corrija cada comentário com um commit quando necessário
-- Para fazer um commit, é só voltar para o passo de **Criando um Commit** e seguir tudo que está escrito lá :smile: 
 
+Exemplo:
+![](https://i.imgur.com/tVubDyB.png)
+
+
+- Para fazer um commit, é só voltar para o passo de **Criando um Commit** e seguir tudo que está escrito lá :smile: 
+Exemplo:
+
+
+![](https://i.imgur.com/hcRZBuL.png)
+
+- Agora com a segunda mudança, o pull request que já foi feito, agora tem dois commits.
+![](https://i.imgur.com/onU2eAT.png)
 #### Uma vez que seu pull request estiver pronto ele está pronto para o merge
 
 ## Casos diferenciados
