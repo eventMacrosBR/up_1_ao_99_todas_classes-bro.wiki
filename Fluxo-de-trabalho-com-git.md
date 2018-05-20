@@ -114,6 +114,3 @@ git rebase upstream/master
 git checkout branch-novo
 git rebase -i upstream/master
 ```
-
----
-Está foi uma tradução e adaptação do fluxo em https://citra-emu.org/wiki/typical-git-workflow/
