@@ -64,44 +64,37 @@ git config --global user.email seu-email@exemplo.com
 
 ## Seu branch está perto de ficar pronto, agora você está pronto para fazer o pull request!
 
-- Do seu branch, faça o rebase upstream/master
-```
-git checkout branch-novo
-git rebase -i upstream/master
-```
 - Atualize origin/branch-novo
-
+   - Lembrete: Substitua o `branch-novo` pelo nome do seu branch em
 ```
 git push origin branch-novo --force
 ```
-
+![](https://i.imgur.com/fEwnM2d.png)
+- Vá no site do Github, no repositorio seu ou o original
 - Crie um pull request no GitHub para merge origin/branch-novo em upstream/master
+![](https://i.imgur.com/IBwHdAl.png)
+- O título automaticamente pega o nome do commit, mas vc pode editar do jeito que quiser
+- Adicione mais alguma mensagem caso vc sinta necessário, mas não é obrigatório
+![](https://i.imgur.com/ZV15PCZ.png)
 
-## Receba o feedback do time
+
+- Clique em **Create Pull Request**
+![](https://i.imgur.com/SvpJLJP.png)
+
+
+- Pull Request Feito!
+
+![](https://i.imgur.com/lAV3srg.png)
+
+
+## Receba o feedback dos donos do repositório
 
 - Corrija cada comentário com um commit quando necessário
-## Uma vez que seu pull request estiver pronto ele está pronto para o merge
+- Para fazer um commit, é só voltar para o passo de **Criando um Commit** e seguir tudo que está escrito lá :smile: 
 
-- De seu branch, rebase interativamente para squash todos os novos commits (que foram resultados do feedback) em commit que eles estavam corrigindo
-```
-git checkout branch-novo
-git rebase -i upstream/master
-```
-- Agora, você deve ver um arquivo contendo todos commits do seu branch.
-- Para todos os commits que foram correções de feedback, substitua pick por fixup. Reordene se preciso (atenção, você pode criar conflitos nesse estágio! Resolva-os cuidadosamente, então use `git rebase --continue`)
-- Você também pode mudar as mensagens de commit com reword.
-- Os seguintes passos são direcionados ao Git (Eles não especificos do projeto, então não deveria ter problemas se utilizar o Git regularmente.)
-- Rebase completo!
-- Update origin/branch-novo
-```
-git push origin branch-novo --force
-```
-## Merge seu branch no repositório
+#### Uma vez que seu pull request estiver pronto ele está pronto para o merge
 
-- Sempre merge usando o botão >merge< no pull request do GitHub
-
----
-Está foi uma tradução e adaptação do fluxo em https://citra-emu.org/wiki/typical-git-workflow/
+## Casos diferenciados
 
 ### Cenário A: Você fez algum trabalho no seu branch… Então, alguém commitou algo em `upstream/master` que vocÊ quer!
 
@@ -121,3 +114,6 @@ git rebase upstream/master
 git checkout branch-novo
 git rebase -i upstream/master
 ```
+
+---
+Está foi uma tradução e adaptação do fluxo em https://citra-emu.org/wiki/typical-git-workflow/
