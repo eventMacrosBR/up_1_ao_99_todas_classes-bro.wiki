@@ -14,9 +14,12 @@ Arquivos relacionados a macro devem ter a extensão `.pm` apenas canacteres minu
 1. Nomes devem ser divididos em 2 parte, com uma terceira parte opcional para sinalizar que é para tratamento de erro
 2. Cada parte do nome deve ser escrito com padrão camelcase e cada parte será separada por underscore (_)
 3. As partes consistem em:
-3.1. Módulo: modulo a qual a macro pertence. exemplo: questEden
-3.2. Nome: nome da automacro que indique para que ela serve
-3.3. Erro(opcional): normalmente usado para quando a automacro vai tratar algum bug que pode ocorrer
+
+    3.1. Módulo: modulo a qual a macro pertence. exemplo: questEden
+
+    3.2. Nome: nome da automacro que indique para que ela serve
+
+    3.3. Erro(opcional): normalmente usado para quando a automacro vai tratar algum bug que pode ocorrer
 
 ## Padrões de estilo
 ### Espaçamento
