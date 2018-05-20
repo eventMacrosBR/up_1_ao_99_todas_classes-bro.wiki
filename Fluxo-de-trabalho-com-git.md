@@ -104,7 +104,8 @@ Exemplo:
 - Agora com a segunda mudança, o pull request que já foi feito, agora tem dois commits.
 ![](https://i.imgur.com/onU2eAT.png)
 #### Uma vez que seu pull request estiver pronto ele está pronto para o merge
-
+#### Lembrete: quem fará o merge é os donos do repositório, vc só precisa ver e ficar feliz quando seu código fizer parte do repositório original :heart_eyes: 
+![](https://i.imgur.com/lRxOC5K.png)
 ## Casos diferenciados
 
 ### Cenário A: Você fez algum trabalho no seu branch… Então, alguém commitou algo em `upstream/master` que vocÊ quer!
