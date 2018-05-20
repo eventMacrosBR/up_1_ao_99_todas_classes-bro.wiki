@@ -34,38 +34,34 @@ Obs: é normal não aparecer nenhuma mensagem
 git config --global user.name "seu-usuario"
 git config --global user.email seu-email@exemplo.com
 ```
+![](https://i.imgur.com/TqTKIha.png)
+
 ## Crie novos branch
 
-- Crie seu branch a partir do ultimo upstream/master (Obs: por favor use branchs-com-nomes-nesse-formato)
+- Crie seu branch a partir do ultimo upstream master (Obs: por favor use branchs-com-nomes-nesse-formato)
 
-    - `git fetch upstream && git checkout -b branch-novo upstream/master`
+    - `git fetch upstream && git checkout -b branch-novo upstream master`
 - `Push` seu branch novo para `origin` (necessário depois para um `pull request`)
 
     - `git push origin branch-novo`
 
+- Como podem ver na imagem, o branch pode ter qualquer nome, desde que:
+   - **NÃO** tenha espaços no nome
+   - Não contenha caracteres especiais (eu evitaria)
+   - Preferencialmente siga esse padrão: separar cada palavra com um hífen (isso aqui: - )
+
+![](https://i.imgur.com/ItTK9vn.png)
+
 ## Criando um commit
 - Modifique ou crie arquivos que deseja fazer a mudança
+   - Ou seja, qualquer coisa que vc queria adicionar ao repositório, foi pra isso que vc seguiu todo esse tutorial até agora certo?
+- Use o comando `git status` para checar quais arquivos tem mudanças
+![](https://i.imgur.com/N68znh4.png)
 - Adicione as mudanças com `git add nome-do-arquivo` ou `git add .` caso queira adicionar todas as mudanças ao seu commit
 - Crie seu commit `git commit -m "Mensagem descritiva do que mudei"`
+  - Nesse exemplo específico, eu fiz uma alteração no arquivo de builds do arcano, e coloquei uma mensagem de commit bem descritiva, para que outras pessoas que vejam saiba do que se trata
+![](https://i.imgur.com/6HtSnvo.png)
 
-### Cenário A: Você fez algum trabalho no seu branch… Então, alguém commitou algo em `upstream/master` que vocÊ quer!
-
-- Tenha certeza que está no seu `branch`
-
-- `git checkout branch-novo`
-Faça o rebase upstream/master nele. Com o rebase, mova todas suas alterações para o topo, e ponha todas as novas mudanças imediatamente depois de onde você criou o branch. O objetivo é que o branch agora apareça como se você tivesse criado ele neste momento a partir upstream/master, e então commitou todas as coisas novas.
-
-```
-git rebase upstream/master
-```
-
-### Cenario B: Você fez mais algum trabalho em seu branch… Então, alguém commitou algo ao upstream/master que vai causa um conflito com o que você está tentando fazer para subir no upstream/master!
-
-- Do seu branch, rebase upstream/master
-```
-git checkout branch-novo
-git rebase -i upstream/master
-```
 ## Seu branch está perto de ficar pronto, agora você está pronto para fazer o pull request!
 
 - Do seu branch, faça o rebase upstream/master
@@ -106,3 +102,22 @@ git push origin branch-novo --force
 
 ---
 Está foi uma tradução e adaptação do fluxo em https://citra-emu.org/wiki/typical-git-workflow/
+
+### Cenário A: Você fez algum trabalho no seu branch… Então, alguém commitou algo em `upstream/master` que vocÊ quer!
+
+- Tenha certeza que está no seu `branch`
+
+- `git checkout branch-novo`
+Faça o rebase upstream/master nele. Com o rebase, mova todas suas alterações para o topo, e ponha todas as novas mudanças imediatamente depois de onde você criou o branch. O objetivo é que o branch agora apareça como se você tivesse criado ele neste momento a partir upstream/master, e então commitou todas as coisas novas.
+
+```
+git rebase upstream/master
+```
+
+### Cenario B: Você fez mais algum trabalho em seu branch… Então, alguém commitou algo ao upstream/master que vai causa um conflito com o que você está tentando fazer para subir no upstream/master!
+
+- Do seu branch, rebase upstream/master
+```
+git checkout branch-novo
+git rebase -i upstream/master
+```
