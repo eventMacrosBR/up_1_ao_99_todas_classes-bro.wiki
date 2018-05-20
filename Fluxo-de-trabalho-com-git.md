@@ -6,19 +6,30 @@
 ## Antes de começar
 
 - Faça um fork do projeto no seu Github
+![fork-image](https://i.imgur.com/TajIzAn.png)
 - Clone seu fork no GitHub localmente
+
+   - Lembrando que: no lugar de `seu-usuario`, coloque o seu nome de usuário no github
+
 ```
 git clone https://github.com/seu-usuario/up_1_ao_99_todas_classes-bro.git
 ```
+![](https://i.imgur.com/csyIMlO.png)
 - Baixe os submodulos
 ```
 git submodule update --init --recursive
 ```
+![](https://i.imgur.com/VJYy7KY.png)
 - Defina seu upstream para o repositório principal
 ```
 git remote add upstream https://github.com/eventMacrosBR/up_1_ao_99_todas_classes-bro.git
 ```
+Obs: é normal não aparecer nenhuma mensagem
+
+![](https://i.imgur.com/Cr8drsV.png)
+
 - Defina suas configurações de identificação Git
+
 ```
 git config --global user.name "seu-usuario"
 git config --global user.email seu-email@exemplo.com
@@ -37,7 +48,7 @@ git config --global user.email seu-email@exemplo.com
 - Adicione as mudanças com `git add nome-do-arquivo` ou `git add .` caso queira adicionar todas as mudanças ao seu commit
 - Crie seu commit `git commit -m "Mensagem descritiva do que mudei"`
 
-# Cenário A: Você fez algum trabalho no seu branch… Então, alguém commitou algo em `upstream/master` que vocÊ quer!
+### Cenário A: Você fez algum trabalho no seu branch… Então, alguém commitou algo em `upstream/master` que vocÊ quer!
 
 - Tenha certeza que está no seu `branch`
 
@@ -48,16 +59,16 @@ Faça o rebase upstream/master nele. Com o rebase, mova todas suas alterações 
 git rebase upstream/master
 ```
 
-## Cenario B: Você fez mais algum trabalho em seu branch… Então, alguém commitou algo ao upstream/master que vai causa um conflito com o que você está tentando fazer para subir no upstream/master!
+### Cenario B: Você fez mais algum trabalho em seu branch… Então, alguém commitou algo ao upstream/master que vai causa um conflito com o que você está tentando fazer para subir no upstream/master!
 
 - Do seu branch, rebase upstream/master
 ```
 git checkout branch-novo
 git rebase -i upstream/master
 ```
-## Seu branch is perto de ficar pronto, agora você está pronto para o pull request!
+## Seu branch está perto de ficar pronto, agora você está pronto para fazer o pull request!
 
-- Do seu branch, rebase upstream/master
+- Do seu branch, faça o rebase upstream/master
 ```
 git checkout branch-novo
 git rebase -i upstream/master
