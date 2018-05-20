@@ -87,7 +87,7 @@ git push origin branch-novo --force
 ![](https://i.imgur.com/lAV3srg.png)
 
 
-## Receba o feedback dos donos do repositório
+## Receba o feedback dos membros do time da EventMacrosBR
 
 - Corrija cada comentário com um commit quando necessário
 
@@ -104,7 +104,7 @@ Exemplo:
 - Agora com a segunda mudança, o pull request que já foi feito, agora tem dois commits.
 ![](https://i.imgur.com/onU2eAT.png)
 #### Uma vez que seu pull request estiver pronto ele está pronto para o merge
-#### Lembrete: quem fará o merge é os donos do repositório, você só precisa ver e ficar feliz quando seu código fizer parte do repositório original :heart_eyes: 
+#### Lembrete: quem fará o merge é um dos membros do time da EventMacrosBR, você só precisa ver e ficar feliz quando seu código fizer parte do repositório original :heart_eyes: 
 ![](https://i.imgur.com/lRxOC5K.png)
 ## Casos diferenciados
 
